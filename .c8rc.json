@@ -1,0 +1,22 @@
+{
+  "include": [
+    "src/add.js",
+    "src/reduce.js",
+    "src/ceil.js",
+    "src/isEmpty.js",
+    "src/upperFirst.js",
+    "src/chunk.js",
+    "src/filter.js",
+    "src/toNumber.js",
+    "src/clamp.js",
+    "src/defaultTo.js"
+  ],
+  "exclude": [
+    "src/.internal/**"
+  ],
+  "reporter": [
+    "text",
+    "lcov"
+  ],
+  "all": true
+}
