@@ -7,9 +7,6 @@ From terminal:
 --------------
 npm test
 
-> software-testing-assignment@1.0.0 test
-> mocha
-
 
 
   add
@@ -74,6 +71,34 @@ prompts for AI:
 
 we did not think of any of these except floating point error.
 
+## ceil
+
+All tests passed. This type of case came up: "ceil(0.1 + 0.2, 2). In JavaScript, 0.1 + 0.2 is really 0.30000000000000004. Strictly by the definition, rounding that up gives 0.31. But in the store, a customer whose items cost 0.10 € and 0.20 € expects to pay 0.30 €." Ceil will work now by making it 0.31, which is incorrect in the stores use of this function.
+Terminal:
+-----
+  ceil
+    ceil – JSDoc examples
+      ✔ ceil(4.006) returns 5 (default precision 0)
+      ✔ ceil(6.004, 2) returns 6.01
+      ✔ ceil(6040, -2) returns 6100 (negative precision rounds to hundreds)
+    ceil – boundary values
+      ✔ ceil(5) returns 5 (a whole number is not changed)
+      ✔ ceil(12.5, 2) returns 12.5 (a price with fewer than 2 decimals is not changed)
+      ✔ ceil(0.99, 2) returns 0.99 (a price with exactly 2 decimals is not changed)
+      ✔ ceil(12.501, 2) returns 12.51 (just above a cent rounds up)
+      ✔ ceil(0.001, 2) returns 0.01 (smallest amount above zero rounds up to one cent)
+    ceil – equivalence classes
+      ✔ ceil(0, 2) returns 0 (zero)
+      ✔ ceil(-4.5) returns -4 (negative numbers round toward positive infinity)
+      ✔ ceil(1.23456, 4) returns 1.2346 (precision greater than 2)
+    ceil – negative tests
+      ✔ ceil(NaN) returns NaN
+    ceil – store risk: floating-point cart totals
+      ✔ ceil(0.1 + 0.2, 2) returns 0.31, so a 0.30 € cart could be charged 0.31 €
+
+
+  39 passing (10ms)
+  ------------------
 
 
 
