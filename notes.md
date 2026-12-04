@@ -73,7 +73,9 @@ we did not think of any of these except floating point error.
 
 ## ceil
 
-All tests passed. This type of case came up: "ceil(0.1 + 0.2, 2). In JavaScript, 0.1 + 0.2 is really 0.30000000000000004. Strictly by the definition, rounding that up gives 0.31. But in the store, a customer whose items cost 0.10 € and 0.20 € expects to pay 0.30 €." Ceil will work now by making it 0.31, which is incorrect in the stores use of this function.
+12 / 12 tests passed. This type of case came up when doing the tests: "ceil(0.1 + 0.2, 2). In JavaScript, 0.1 + 0.2 is really 0.30000000000000004. Strictly by the definition, rounding that up gives 0.31. But in the store, a customer whose items cost 0.10 € and 0.20 € expects to pay 0.30 €." Ceil will work now by making it 0.31, which is incorrect in the stores use of this function.
+
+
 Terminal:
 -----
   ceil
@@ -100,5 +102,49 @@ Terminal:
   39 passing (10ms)
   ------------------
 
+## toNumber
 
+26/26 tests passed. 
+Store risks (not bugs, for the report):
+- '' and '   ' give 0, so an empty price field becomes a free product.
+The store must check isEmpty before toNumber.
+- '12,50' gives NaN, so the front-end must convert the Finnish decimal comma first.
+- '12.50 €' gives NaN.
+- null gives 0.
+- JSDoc does not say what an empty string should give (possible Minor: documentation gap).
 
+Temrinal: 
+
+  toNumber
+    toNumber – JSDoc examples
+      ✔ toNumber(3.2) returns 3.2
+      ✔ toNumber(Number.MIN_VALUE) returns 5e-324
+      ✔ toNumber(Infinity) returns Infinity
+      ✔ toNumber('3.2') returns 3.2
+    toNumber – normal store input (equivalence classes)
+      ✔ toNumber('12.50') returns 12.5 (typical typed price)
+      ✔ toNumber('  12.50  ') returns 12.5 (spaces around the value are trimmed)
+      ✔ toNumber('-5') returns -5 (negative number as text)
+      ✔ toNumber('1e3') returns 1000 (scientific notation is a valid number)
+    toNumber – risky store input (negative tests, store risks)
+      ✔ toNumber('') returns 0, so an empty price field would become a free product
+      ✔ toNumber('   ') returns 0 (a field with only spaces also becomes 0)
+      ✔ toNumber('12,50') returns NaN (Finnish decimal comma is not understood)
+      ✔ toNumber('12.50 €') returns NaN (a currency sign breaks the conversion)
+    toNumber – other non-string types
+      ✔ toNumber(null) returns 0
+      ✔ toNumber(undefined) returns NaN
+      ✔ toNumber(true) returns 1
+      ✔ toNumber(Symbol('price')) returns NaN (symbols cannot be numbers)
+    toNumber – objects
+      ✔ toNumber(new Number(5)) returns 5 (valueOf gives a number)
+      ✔ toNumber(new Date(0)) returns 0 (valueOf gives the timestamp)
+      ✔ toNumber({ valueOf: () => '12.50' }) returns 12.5 (valueOf gives text, then converted)
+      ✔ toNumber([5]) returns 5 (an array becomes the text "5")
+      ✔ toNumber({}) returns NaN (becomes the text "[object Object]")
+    toNumber – special string formats
+      ✔ toNumber('0b101') returns 5 (binary)
+      ✔ toNumber('0o17') returns 15 (octal)
+      ✔ toNumber('0x1A') returns 26 (unsigned hexadecimal)
+      ✔ toNumber('-0x1A') returns NaN (signed hexadecimal is rejected)
+      ✔ toNumber('0b102') returns NaN (2 is not a binary digit)
