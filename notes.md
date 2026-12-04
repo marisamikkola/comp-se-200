@@ -1,9 +1,9 @@
 # Test results
 
 ## add:
-All our planned tests passed. Added ai tests and all of these passed as well.
+    All our planned tests passed. Added ai tests and all of these passed as well.
 
-From terminal: 
+    From terminal: 
 --------------
 npm test
 
@@ -148,3 +148,54 @@ Temrinal:
       ✔ toNumber('0x1A') returns 26 (unsigned hexadecimal)
       ✔ toNumber('-0x1A') returns NaN (signed hexadecimal is rejected)
       ✔ toNumber('0b102') returns NaN (2 is not a binary digit)
+
+
+## clamp
+
+5 / 10 test succeeded. 
+
+Terminal:
+
+  clamp
+    clamp – JSDoc examples
+      ✔ clamp(-10, -5, 5) returns -5 (value below the range is raised to lower)
+      1) clamp(10, -5, 5) returns 5 (value above the range is lowered to upper)
+    clamp – equivalence classes
+      2) clamp(3, 1, 10) returns 3 (a quantity inside the range is not changed)
+      3) clamp(4.5, 1, 10) returns 4.5 (clamp does not round decimals)
+    clamp – boundary values
+      ✔ clamp(1, 1, 10) returns 1 (exactly the lower bound)
+      4) clamp(10, 1, 10) returns 10 (exactly the upper bound)
+      ✔ clamp(0, 1, 10) returns 1 (just below the lower bound)
+      5) clamp(11, 1, 10) returns 10 (just above the upper bound)
+      ✔ clamp(5, 5, 5) returns 5 (lower and upper bound are the same)
+    clamp – negative tests
+      ✔ clamp(NaN, 1, 10) returns NaN
+
+"
+
+
+
+Critical: in the store, clamp keeps a cart quantity in range, so every
+chosen quantity would become the minimum (e.g. 1). This gives a wrong amount of money.
+
+Priority:
+P1 (proposed; to be confirmed by the developers)
+
+Expected result:
+- clamp(10, -5, 5) returns 5 (JSDoc @example)
+- clamp(3, 1, 10) returns 3: a value inside the range is not changed
+- clamp(10, 1, 10) returns 10: the upper bound is inclusive
+- clamp(11, 1, 10) returns 10, clamp(4.5, 1, 10) returns 4.5
+Source: JSDoc of src/clamp.js and the definition of clamping to an inclusive range.
+
+Actual result:
+- clamp(10, -5, 5) returns -5
+- clamp(3, 1, 10), clamp(10, 1, 10), clamp(11, 1, 10) and clamp(4.5, 1, 10) all return 1
+5 of 10 tests in test/clamp.test.js fail.
+
+Probable cause:
+The two comparisons inside the function appear reversed:
+`number >= upper ? number : upper` and `number <= lower ? number : lower`,
+where `number <= upper` and `number >= lower` would be expected. Note that the first JSDoc
+example, clamp(-10, -5, 5) = -5, still passes by coincidence.
