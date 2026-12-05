@@ -56,8 +56,7 @@ describe('add', () => {
   })
 })
 
-// Paste this block at the end of test/add.test.js, below the Phase 1 planned suite.
-// The imports (expect, add) are already at the top of add.test.js, so don't paste them twice.
+// AI (Claude) generated tests
 
 describe('add – AI-generated tests (Claude)', () => {
   // Floating-point note: JavaScript numbers can't store most decimals exactly
