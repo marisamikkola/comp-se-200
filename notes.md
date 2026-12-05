@@ -199,3 +199,46 @@ The two comparisons inside the function appear reversed:
 `number >= upper ? number : upper` and `number <= lower ? number : lower`,
 where `number <= upper` and `number >= lower` would be expected. Note that the first JSDoc
 example, clamp(-10, -5, 5) = -5, still passes by coincidence.
+
+## chunk
+
+Terminal: 
+---
+  chunk
+    chunk – JSDoc examples
+      1) chunk(['a', 'b', 'c', 'd'], 2) returns [['a', 'b'], ['c', 'd']]
+      2) chunk(['a', 'b', 'c', 'd'], 3) returns [['a', 'b', 'c'], ['d']] (last chunk holds the rest)
+      3) chunk(['a', 'b', 'c']) returns [['a'], ['b'], ['c']] (default size is 1)
+    chunk – boundary values
+      4) chunk([1, 2, 3, 4, 5], 2) returns [[1, 2], [3, 4], [5]] (partly full last page)
+      ✔ chunk([1, 2, 3], 3) returns [[1, 2, 3]] (size equals the list length)
+      5) chunk([1, 2, 3], 10) returns [[1, 2, 3]] (size larger than the list)
+      ✔ chunk([], 2) returns [] (no products)
+      ✔ chunk([1, 2, 3], 0) returns [] (size 0)
+    chunk – negative tests
+      ✔ chunk([1, 2, 3], -1) returns [] (negative size)
+      ✔ chunk(null, 2) returns [] (no list)
+      6) chunk([1, 2, 3, 4], 2.7) returns [[1, 2], [3, 4]] (decimal size is cut to 2)
+    chunk – store paging: 25 products, 10 per page
+      ✔ returns 3 pages
+      7) page 1 has products 1–10, page 2 has 11–20 and page 3 has 21–25
+-----
+
+Major: in the store, chunk splits search results into pages. Only the last page's
+products are shown (as page 1), and the other pages are empty.
+
+Priority:
+P1
+
+Expected result:
+[['a', 'b'], ['c', 'd']] (JSDoc @example)
+
+Actual result: [['c', 'd'], undefined]
+Also: chunk(['a', 'b', 'c']) returns [['c'], undefined, undefined]; 25 products with
+10 per page give [[21..25, ...], undefined, undefined]. The number of pages is correct,
+only their content is wrong. 7 of 13 tests in test/chunk.test.js fail
+(some failures are also affected by the separate slice defect, see the slice issue).
+
+Probable cause:
+inside the loop, `result[resIndex] = slice(...)`, but the index is never
+increased (`result[resIndex++]` would be expected), so every chunk overwrites the first slot.
