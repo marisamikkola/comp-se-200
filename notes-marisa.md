@@ -181,3 +181,58 @@ This could cause that in the store, a failed price conversion (NaN) would not be
 replaced by the default and could reach the cart total.
 Priority: P2
 
+## upperFirst
+
+9/9 planned tests passed, 25/25 AI-generated tests passed.
+
+Terminal:
+
+```
+  upperFirst - store use: converting the first character to uppercase
+    √ converts the first lowercase letter to uppercase
+    √ keeps a string with only uppercase letters unchanged
+    √ converts only the first character when the word contains an uppercase letter inside
+    √ preserves multiple uppercase letters within the word
+    √ converts a string containing only one lowercase letter
+    √ keeps a string containing only one uppercase letter unchanged
+    √ keeps a string that already starts with an uppercase letter unchanged
+    √ returns an empty string when the input is empty
+    √ keeps a string starting with a number unchanged
+
+  upperFirst - AI-generated tests (Claude)
+    documented behaviour (JSDoc examples)
+      √ upperFirst('fred') returns 'Fred'
+      √ upperFirst('FRED') returns 'FRED'
+    only the first character changes
+      √ does not change the rest of the string
+      √ does not capitalise the second word
+      √ keeps a one-character string working in both directions
+      √ gives the same result when it is applied twice
+      √ returns a string with the same length for a normal word
+    first character is not a letter
+      √ leaves a string that starts with a digit unchanged
+      √ leaves a string that starts with a space unchanged
+      √ leaves a string that starts with a new line unchanged
+      √ leaves a string that starts with punctuation unchanged
+    special letters and unicode
+      √ capitalises Finnish letters ä, ö and å
+      √ capitalises an accented letter such as é and ñ
+      √ keeps an emoji at the start of the string whole
+      √ capitalises a letter written with a combining accent as one character
+      √ turns 'ß' into 'SS', so the string gets longer
+    empty and missing input
+      √ returns an empty string for an empty string
+      √ returns an empty string for undefined and when no argument is given
+      √ returns an empty string for null
+    store use: product description rules (Scenario 3)
+      √ capitalises the first word of a product description
+      √ can be used to detect a description that starts with a lower-case letter
+      √ does not capitalise the start of a second sentence
+      √ handles a very long description
+    negative tests (outside the documented contract)
+      √ throws a TypeError for a number (JSDoc says the input must be a string)
+      √ throws a TypeError for an object
+
+```
+
+Notes: A possible risk for the store is that a string starting with a space is not capitalized. Second possible risk is that only the first character of the whole text is capitalized. The text may include multiple sentences, but only the very first character will be capitalized.
