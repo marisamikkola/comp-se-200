@@ -38,6 +38,8 @@ Terminal:
 
   ## filter
 
+  13/18 tests passed.
+
   Terminal:
 
   ```
@@ -81,3 +83,101 @@ Terminal:
 Filter returns [[]] instead of [] when nothing matches.
 Cause: const result [[]] on line 28 of src/filter.js. 
 Impact: A search with no results would give the front end one product that is an empty array.
+Priority: P2
+
+## isEmpty
+
+All 27/27 tests passed.
+
+Terminal:
+
+```
+    isEmpty - documented behaviour (JSDoc examples)
+      √ returns true for null
+      √ returns true for the boolean true
+      √ returns true for the number 1
+      √ returns false for a non-empty array and a non-empty string
+      √ returns false for an object with an own property
+    isEmpty - missing values
+      √ returns true for undefined
+      √ returns true when no argument is given
+    isEmpty - arrays and strings
+      √ returns true for an empty array
+      √ returns false for an array with one element
+      √ returns false for an array whose only element is undefined
+      √ returns true for an empty string
+      √ returns false for a one-character string
+      √ returns false for a string that has only spaces
+    isEmpty - objects, maps and sets
+      √ returns true for an empty object
+      √ returns false for an object whose value is undefined
+      √ returns true for an object that only has an inherited property
+      √ returns true for an empty Map and false for a Map with one entry
+      √ returns true for an empty Set and false for a Set with one value
+    isEmpty - other array-like values
+      √ handles the arguments object
+      √ handles buffers
+      √ handles typed arrays
+    isEmpty - numbers and booleans (risk for price checks)
+      √ returns true for every number, including 0 and a normal price
+      √ returns true for NaN and false-valued booleans
+    isEmpty - store use: mandatory and optional product fields (Scenario 3)
+      √ detects a missing product name (mandatory field)
+      √ detects a missing producer (mandatory field) when it is null or undefined
+      √ detects optional fields left blank, such as an empty contents list
+      √ detects an empty product object and a filled one
+
+
+  27 passing (9ms)
+  ```
+
+Notes: A price can't be checked with isEmpty. The JSDoc says that isEmpty(1) returns true, and so it does with other numbers. Therefore it can't be used for prices. Another possible risk is that a name of only spaces returns false, so a producer could save a product with blank name.
+
+## defaultTo
+
+16/18 tests passed.
+
+Terminal:
+
+```
+    defaultTo - documented behaviour (JSDoc examples)
+      √ returns the value when it is given
+      √ returns the default value when the value is undefined
+      √ returns the default value when the value is null
+    defaultTo - NaN (KNOWN BUG: NaN is returned instead of the default)
+      1) returns the default value when the value is NaN
+      2) replaces a failed price conversion (NaN) with the default price 0
+    defaultTo - values that must be kept
+      √ keeps 0 as a real value
+      √ keeps an empty string as a real value
+      √ keeps false as a real value
+      √ keeps a negative number
+      √ does not change the type of the value
+    defaultTo - objects and other default values
+      √ returns the same array or object, not a copy
+      √ returns the same default object that was given
+      √ returns undefined when no default is given and the value is missing
+      √ returns null as the default value when null is the chosen default
+    defaultTo - store use: optional product fields left blank (Scenario 3)
+      √ fills a missing category with a default text
+      √ keeps a category that the producer entered
+      √ does not fill a blank category that is an empty string
+      √ keeps a price of 0.00 and does not replace it
+
+
+  16 passing (7ms)
+  2 failing
+```
+
+Failing tests:
+
+-  expected: returns the default value (10) when the value is NaN. Result: NaN not replaced with default.
+- expected: replaces a failed price conversion (NaN) with the default price 0. Result: NaN not replaced with default.
+
+Cause: line 20 of src/defaultTo.js is `value == null ? defaultValue : value`.
+This only catches null and undefined. The JSDoc says NaN should also give
+the default value.
+This could cause that in the store, a failed price conversion (NaN) would not be
+replaced by the default and could reach the cart total.
+Priority: P2
+
