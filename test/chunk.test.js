@@ -13,7 +13,7 @@ import chunk from '../src/chunk.js'
 // Suspected defect: inside the loop, the result index is never increased
 // (`result[resIndex] = ...` instead of `result[resIndex++] = ...`), so every chunk overwrites
 // the first slot. Tests marked "fails with the suspected defect" are expected to FAIL.
-// Their expected values must NOT be changed. Defect report: GitHub Issue #__.
+// Their expected values must NOT be changed. Defect report: GitHub Issue #9 #10.
 
 // 25 made-up products with ids 1..25
 const products = Array.from({ length: 25 }, (_, i) => i + 1)

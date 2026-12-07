@@ -10,7 +10,7 @@ import clamp from '../src/clamp.js'
 // Suspected defect: the two comparisons inside the function seem reversed compared with the
 // original lodash code (>= upper / <= lower instead of <= upper / >= lower). If so, the tests
 // marked "fails with the suspected defect" are expected to FAIL. Their expected values must
-// NOT be changed to make them pass. Defect report: GitHub Issue #__ (add the number when filed).
+// NOT be changed to make them pass. Defect report: GitHub Issue #11
 
 describe('clamp', () => {
   describe('clamp – JSDoc examples', () => {
