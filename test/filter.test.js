@@ -68,19 +68,19 @@ describe('filter', () => {
     // Oracle for the four tests below: JSDoc ("returns the new filtered array")
     // An empty result should be []. The library starts the result as [[]],
     // so it returns an array holding one empty array when nothing matches.
-    it('returns an empty array when no item matches', () => {
+    it('returns an empty array when no item matches [#12]', () => {
       expect(filter([1, 2, 3], n => n > 10)).to.deep.equal([])
     })
 
-    it('returns an empty array for an empty input array', () => {
+    it('returns an empty array for an empty input array [#12]', () => {
       expect(filter([], () => true)).to.deep.equal([])
     })
 
-    it('returns an empty array when the input is null', () => {
+    it('returns an empty array when the input is null [#12]', () => {
       expect(filter(null, () => true)).to.deep.equal([])
     })
 
-    it('returns an empty array when the input is undefined', () => {
+    it('returns an empty array when the input is undefined [#12]', () => {
       expect(filter(undefined, () => true)).to.deep.equal([])
     })
   })
@@ -110,7 +110,7 @@ describe('filter', () => {
       expect(result.map(p => p.name)).to.deep.equal(['Milk'])
     })
 
-    it('returns an empty list when no product matches the search (KNOWN BUG: returns [[]])', () => {
+    it('returns an empty list when no product matches the search [#12]', () => {
       // Oracle: by hand; a search with no result should give an empty list
       const result = filter(products, p => p.producer === 'Unknown farm')
       expect(result).to.deep.equal([])

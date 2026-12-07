@@ -25,11 +25,11 @@ describe('defaultTo', () => {
   describe('defaultTo - NaN (KNOWN BUG: NaN is returned instead of the default)', () => {
     // Oracle for both tests: JSDoc says the default value is returned if the
     // value is NaN. The source only checks "value == null", so NaN is not replaced.
-    it('returns the default value when the value is NaN', () => {
+    it('returns the default value when the value is NaN [#13]', () => {
       expect(defaultTo(NaN, 10)).to.equal(10)
     })
 
-    it('replaces a failed price conversion (NaN) with the default price 0', () => {
+    it('replaces a failed price conversion (NaN) with the default price 0 [#13]', () => {
       // Store use: text that cannot be converted to a number gives NaN, and the
       // front-end would expect the default to be used.
       expect(defaultTo(NaN, 0)).to.equal(0)
