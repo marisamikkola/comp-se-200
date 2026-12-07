@@ -19,19 +19,19 @@ describe('clamp', () => {
       expect(clamp(-10, -5, 5)).to.equal(-5)
     })
 
-    it('clamp(10, -5, 5) returns 5 (value above the range is lowered to upper)', () => {
+    it('[#9] clamp(10, -5, 5) returns 5 (value above the range is lowered to upper)', () => {
       // Fails with the suspected defect
       expect(clamp(10, -5, 5)).to.equal(5)
     })
   })
 
   describe('clamp – equivalence classes', () => {
-    it('clamp(3, 1, 10) returns 3 (a quantity inside the range is not changed)', () => {
+    it('[#9] clamp(3, 1, 10) returns 3 (a quantity inside the range is not changed)', () => {
       // Fails with the suspected defect
       expect(clamp(3, 1, 10)).to.equal(3)
     })
 
-    it('clamp(4.5, 1, 10) returns 4.5 (clamp does not round decimals)', () => {
+    it('[#9] clamp(4.5, 1, 10) returns 4.5 (clamp does not round decimals)', () => {
       // Fails with the suspected defect.
       // Store note: clamp does not check for whole numbers; the store must do that separately.
       expect(clamp(4.5, 1, 10)).to.equal(4.5)
@@ -43,7 +43,7 @@ describe('clamp', () => {
       expect(clamp(1, 1, 10)).to.equal(1)
     })
 
-    it('clamp(10, 1, 10) returns 10 (exactly the upper bound)', () => {
+    it('[#9] clamp(10, 1, 10) returns 10 (exactly the upper bound)', () => {
       // Fails with the suspected defect
       expect(clamp(10, 1, 10)).to.equal(10)
     })
@@ -52,7 +52,7 @@ describe('clamp', () => {
       expect(clamp(0, 1, 10)).to.equal(1)
     })
 
-    it('clamp(11, 1, 10) returns 10 (just above the upper bound)', () => {
+    it('[#9] clamp(11, 1, 10) returns 10 (just above the upper bound)', () => {
       // Fails with the suspected defect
       expect(clamp(11, 1, 10)).to.equal(10)
     })
